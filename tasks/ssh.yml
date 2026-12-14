@@ -1,22 +1,26 @@
 - name: Ensure .ssh directory exists.
   ansible.builtin.file:
-    dest: '{{ dest_ssh_key | dirname }}'
+    dest: '{{ home_dir }}/.ssh'
     mode: 0700
     state: directory
   tags:
     - ssh
-- name: Install ssh key
+- name: Install ssh private keys
   ansible.builtin.copy:
-    src: '{{ source_ssh_key }}'
-    dest: '{{ dest_ssh_key }}'
+    src: '{{ item | regex_replace("\.pub$", "") }}'
+    dest: '{{ home_dir }}/.ssh/{{ item | basename | regex_replace("\.pub$", "") }}'
     mode: 0600
+  with_fileglob:
+    - '{{ playbook_dir }}/.ssh/*.pub'
   tags:
     - ssh
-- name: Install ssh key public
+- name: Install ssh public keys
   ansible.builtin.copy:
-    src: '{{ source_ssh_key }}.pub'
-    dest: '{{ dest_ssh_key }}.pub'
+    src: '{{ item }}'
+    dest: '{{ home_dir }}/.ssh/{{ item | basename }}'
     mode: 0644
+  with_fileglob:
+    - '{{ playbook_dir }}/.ssh/*.pub'
   tags:
     - ssh
 - name: Install ssh config
