@@ -5,8 +5,6 @@
   vars:
     user: "{{ ansible_user_id }}"
     home_dir: "{{ lookup('env', 'HOME') }}"
-    source_ssh_key: "./.ssh/id_rsa"
-    dest_ssh_key: "{{ home_dir }}/.ssh/id_rsa"
     source_ssh_config: "./.ssh/config"
     dest_ssh_config: "{{ home_dir }}/.ssh/config"
   pre_tasks:
